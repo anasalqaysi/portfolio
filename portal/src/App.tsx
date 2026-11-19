@@ -449,29 +449,22 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#0f1015] text-[#f0f1f5] font-sans antialiased selection:bg-blue-600/30 selection:text-white" dir="rtl">
       {/* Top Bar Header */}
       <header className="bg-[#14151e]/90 border-b border-white/[0.08] px-6 py-3 flex items-center justify-between gap-6 backdrop-blur-md sticky top-0 z-40">
-        {/* Brand */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Brand — matches main portfolio logo and links back to / */}
+        <a
+          href="/"
+          title="العودة إلى البورتفوليو الرئيسي"
+          className="flex items-center gap-[9px] text-[1.1rem] font-bold text-white hover:opacity-70 transition-opacity shrink-0"
+        >
           <img
             src={BRAND.logoUrl}
-            alt="Logo"
-            className="w-8 h-8 rounded-lg object-contain bg-zinc-900 border border-white/10 p-1"
+            alt="Anas Developer"
+            className="h-8 w-auto max-w-[140px] object-contain block shrink-0"
             onError={(e) => {
               (e.currentTarget as HTMLElement).style.display = 'none';
             }}
           />
-          <div>
-            <a
-              href="#overview"
-              onClick={(e) => {
-                e.preventDefault();
-                setActiveTab('overview');
-              }}
-              className="text-base font-bold text-white tracking-tight hover:text-zinc-200 transition-colors"
-            >
-              مرصد المبرمج
-            </a>
-          </div>
-        </div>
+          <span>Anas Developer</span>
+        </a>
 
         {/* Desktop Navigation */}
         <nav

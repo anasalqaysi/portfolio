@@ -233,6 +233,64 @@ function portfolioBackendPlugin(): Plugin {
         }
         next();
       });
+
+      // 7. Serve root public portfolio (index.html, style.css, app.js, etc.) at /
+      server.middlewares.use((req, res, next) => {
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          return next();
+        }
+        try {
+          const rawUrl = (req.url || '/').split('?')[0];
+          if (
+            rawUrl.startsWith('/portal') ||
+            rawUrl.startsWith('/api/') ||
+            rawUrl.startsWith('/@') ||
+            rawUrl.startsWith('/node_modules/')
+          ) {
+            return next();
+          }
+
+          const rootDir = path.resolve(__dirname, '..');
+          const safeRelative = decodeURIComponent(rawUrl).replace(/^\/+/, '');
+          if (safeRelative.startsWith('.')) {
+            return next();
+          }
+
+          const targetPath =
+            safeRelative === ''
+              ? path.join(rootDir, 'index.html')
+              : path.resolve(rootDir, safeRelative);
+
+          if (!targetPath.startsWith(rootDir)) {
+            res.statusCode = 403;
+            return res.end('Forbidden');
+          }
+
+          if (fs.existsSync(targetPath) && fs.statSync(targetPath).isFile()) {
+            const ext = path.extname(targetPath).toLowerCase();
+            const mimeMap: Record<string, string> = {
+              '.html': 'text/html; charset=utf-8',
+              '.css': 'text/css; charset=utf-8',
+              '.js': 'application/javascript; charset=utf-8',
+              '.json': 'application/json; charset=utf-8',
+              '.png': 'image/png',
+              '.jpg': 'image/jpeg',
+              '.jpeg': 'image/jpeg',
+              '.webp': 'image/webp',
+              '.svg': 'image/svg+xml',
+              '.gif': 'image/gif',
+              '.ico': 'image/x-icon',
+              '.woff2': 'font/woff2',
+              '.woff': 'font/woff',
+            };
+            res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream');
+            return fs.createReadStream(targetPath).pipe(res);
+          }
+        } catch {
+          // fallthrough
+        }
+        next();
+      });
     },
     closeBundle() {
       // Sync master brand assets to dist/assets/brand on build so dist always has the latest logo

@@ -8,6 +8,7 @@
     "portal"
   ],
   "scripts": {
+    "dev": "npm --workspace=portal run dev",
     "build": "node scripts/build.mjs"
   }
 }
