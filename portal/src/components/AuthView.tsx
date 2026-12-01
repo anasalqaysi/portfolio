@@ -146,7 +146,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-zinc-900 border border-white/10 p-2.5 mb-3 shadow-lg">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-zinc-900 border border-white/10 p-2.5 mb-3 shadow-lg">
             <img
               src={BRAND.logoUrl}
               alt="Brand Logo"

@@ -194,12 +194,24 @@ img {
 }
 
 .logo-img {
-    height: 32px;
+    height: 44px;
     width: auto;
-    max-width: 140px;
+    max-width: 230px;
     object-fit: contain;
     display: block;
     flex-shrink: 0;
+}
+
+.logo-img-light {
+    display: none;
+}
+
+[data-theme="light"] .logo-img-dark {
+    display: none;
+}
+
+[data-theme="light"] .logo-img-light {
+    display: block;
 }
 
 .nav-links {
@@ -1672,6 +1684,11 @@ img {
     font-size: 0.95rem;
 }
 
+.footer-logo .logo-img {
+    height: 28px;
+    max-width: 150px;
+}
+
 /* =========================================
    Animations — subtle
    ========================================= */
@@ -1832,6 +1849,11 @@ img {
 
     .nav-desktop {
         display: none;
+    }
+
+    .logo-img {
+        height: 36px;
+        max-width: 190px;
     }
 
     .btn-nav {

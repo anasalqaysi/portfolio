@@ -456,14 +456,13 @@ export default function App() {
           className="flex items-center gap-[9px] text-[1.1rem] font-bold text-white hover:opacity-70 transition-opacity shrink-0"
         >
           <img
-            src={BRAND.logoUrl}
-            alt="Anas Developer"
-            className="h-8 w-auto max-w-[140px] object-contain block shrink-0"
+            src={BRAND.wordmarkUrl}
+            alt="ANAS.TECH"
+            className="h-11 w-auto max-w-[230px] object-contain block shrink-0"
             onError={(e) => {
               (e.currentTarget as HTMLElement).style.display = 'none';
             }}
           />
-          <span>Anas Developer</span>
         </a>
 
         {/* Desktop Navigation */}

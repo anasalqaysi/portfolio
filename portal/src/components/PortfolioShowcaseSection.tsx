@@ -499,7 +499,7 @@ export const PortfolioShowcaseSection: React.FC = () => {
         categories: categories,
         totalCount: sorted.length,
         lastSyncedAt: new Date().toISOString(),
-        author: 'Anas Developer',
+        author: 'ANAS.TECH',
       });
 
       // Save categories separately as well

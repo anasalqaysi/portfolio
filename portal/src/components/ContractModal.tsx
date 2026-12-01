@@ -146,14 +146,14 @@ export const ContractModal: React.FC<ContractModalProps> = ({
 
   // Prepare full printable HTML for iframe or standalone window
   const getCleanPrintHtml = (printableEl: HTMLElement) => {
-    const fullLogoUrl = `${window.location.origin}${BRAND.logoUrl}`;
+    const contractLogoUrl = `${window.location.origin}${BRAND.logoUrlLight}`;
     const cloned = printableEl.cloneNode(true) as HTMLElement;
 
     // Fix logo paths to absolute URLs
     const imgs = cloned.querySelectorAll('img');
     imgs.forEach((img) => {
-      if (img.getAttribute('src')?.includes('site-logo.svg')) {
-        img.src = fullLogoUrl;
+      if (img.getAttribute('src')?.includes('anas-tech-af-icon')) {
+        img.src = contractLogoUrl;
       }
     });
 
@@ -353,7 +353,7 @@ export const ContractModal: React.FC<ContractModalProps> = ({
             <img
               src={BRAND.logoUrl}
               alt="Brand Logo"
-              className="w-9 h-9 rounded-lg object-contain bg-zinc-900 border border-white/10 p-1"
+              className="w-10 h-10 rounded-lg object-contain bg-zinc-900 border border-white/10 p-1.5"
               onError={(e) => {
                 (e.currentTarget as HTMLElement).style.display = 'none';
               }}
@@ -742,9 +742,9 @@ export const ContractModal: React.FC<ContractModalProps> = ({
                 {/* Right: Master Brand Identity */}
                 <div className="flex items-center gap-3.5">
                   <img
-                    src={BRAND.logoUrl}
+                    src={BRAND.logoUrlLight}
                     alt="Logo"
-                    className="w-14 h-14 object-contain"
+                    className="w-16 h-16 object-contain"
                     onError={(e) => {
                       (e.currentTarget as HTMLElement).style.display = 'none';
                     }}

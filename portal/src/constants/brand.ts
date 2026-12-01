@@ -2,12 +2,10 @@
  * Central Brand & Identity Configuration
  * Single Source of Truth for logos and official identity.
  * 
- * NOTE: The primary logo file is located at:
- * assets/brand/site-logo.svg
+ * The logo files in assets/brand use the official ANAS.TECH identity.
  * 
- * When you change or replace 'assets/brand/site-logo.svg', the logo updates
- * automatically everywhere: main portfolio, portal navbar, client portal,
- * and official contracts.
+ * Keep dark UI marks, the full wordmark, and the light contract mark separate
+ * so each stays legible against its background.
  */
 
 export const BRAND = {
@@ -15,7 +13,10 @@ export const BRAND = {
   brandName: 'أنس القيسي للحلول الرقمية',
   brandNameEn: 'Anas Al-Qaysi Digital Solutions',
   title: 'مهندس ومطور أنظمة برمجية وحلول رقمية',
-  logoUrl: '/assets/brand/site-logo.svg',
+  logoUrl: '/assets/brand/anas-tech-af-icon-dark.svg',
+  logoUrlLight: '/assets/brand/anas-tech-af-icon-light.svg',
+  wordmarkUrl: '/assets/brand/site-logo.svg',
+  wordmarkUrlLight: '/assets/brand/site-logo-light.svg',
   phone: '+966 50 482 9100',
   email: 'contact@anasalqaysi.tech',
   website: 'https://anasalqaysi.tech',

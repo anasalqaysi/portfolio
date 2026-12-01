@@ -90,7 +90,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
             <img
               src={BRAND.logoUrl}
               alt="Logo"
-              className="w-8 h-8 rounded-lg object-contain bg-zinc-900 border border-white/10 p-1"
+              className="w-10 h-10 rounded-lg object-contain bg-zinc-900 border border-white/10 p-1.5"
               onError={(e) => {
                 (e.currentTarget as HTMLElement).style.display = 'none';
               }}
