@@ -458,7 +458,7 @@ export default function App() {
           <img
             src={BRAND.wordmarkUrl}
             alt="ANAS.TECH"
-            className="h-11 w-auto max-w-[230px] object-contain block shrink-0"
+            className="h-[46px] w-auto max-w-[240px] object-contain block shrink-0"
             onError={(e) => {
               (e.currentTarget as HTMLElement).style.display = 'none';
             }}
